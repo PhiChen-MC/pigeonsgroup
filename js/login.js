@@ -14,7 +14,7 @@ const errorMsg = document.getElementById('errorMsg');
 
 // ---------- 如果已经登录，自动跳转 ----------
 if (isLoggedIn()) {
-  window.location.href = 'admin.html';
+  window.location.href = 'index.html';
 }
 
 // ---------- 点击登录 ----------
@@ -44,7 +44,7 @@ loginBtn.addEventListener('click', function() {
   }
 
   alert('✅ 登录成功！欢迎回来，' + user.name + '！');
-  window.location.href = 'admin.html';
+  window.location.href = 'index.html';
 });
 
 // ---------- 按回车登录 ----------

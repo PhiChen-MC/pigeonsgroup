@@ -26,7 +26,7 @@ if (session.role === 'user') {
 if (session.role === 'admin') {
   const navLinks = document.querySelector('.nav-links');
   const adminLink = document.createElement('a');
-  adminLink.href = 'admin.html';
+  adminLink.href = 'index.html';
   adminLink.textContent = '管理后台';
   navLinks.appendChild(adminLink);
 }

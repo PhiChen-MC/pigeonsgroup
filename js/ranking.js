@@ -36,7 +36,7 @@ if (manageLink) {
   manageLink.addEventListener('click', function(e) {
     e.preventDefault();
     if (isAdmin) {
-      window.location.href = 'admin.html#admin';
+      window.location.href = 'index.html#admin';
     } else {
       alert('❌ 无权限访问管理中心！');
     }
