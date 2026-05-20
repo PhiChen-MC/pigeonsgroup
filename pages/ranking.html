@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小鸽子聚集地 - 积分排名</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body style="background:#fff;margin:0;">
+
+  <!-- ========== 标题栏 ========== -->
+  <div class="prototype-titlebar">
+    <div class="titlebar-left">
+      <div class="titlebar-logo">鸽</div>
+      <span style="font-size:15px;color:#fff;">小鸽子聚集地</span>
+    </div>
+    <div class="titlebar-nav">
+      <a href="#">菜单</a>
+      <a href="#">设置</a>
+      <a href="#">帮助</a>
+      <a href="#" class="manage-link">管理中心</a>
+    </div>
+  </div>
+
+  <!-- ========== 三栏主体 ========== -->
+  <div class="prototype-body">
+
+    <!-- 左侧导航 -->
+    <div class="prototype-left">
+      <a href="admin.html" class="left-btn">首页</a>
+      <a href="problemset.html" class="left-btn">题库</a>
+      <a href="ranking.html" class="left-btn active">积分</a>
+      <a href="admin.html#admin" class="left-btn admin-only" style="display:none;">管理中心</a>
+    </div>
+
+    <!-- 中间内容区 -->
+    <div class="prototype-center" style="display:block;overflow-y:auto;">
+
+      <div class="content-card" style="width:100%;">
+        <h2>🏆 积分排行榜</h2>
+        <ul class="ranking-list" id="rankingList">
+          <!-- 动态生成 -->
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 右侧用户信息 -->
+    <div class="prototype-right">
+      <div class="right-avatar" id="rightAvatar">🐦</div>
+      <div class="right-name" id="rightName">加载中</div>
+      <div class="right-role" id="rightRole">用户</div>
+      <div class="right-score" style="font-size:20px;font-weight:bold;margin-bottom:4px;" id="rightScore">0</div>
+      <div style="font-size:12px;opacity:0.8;margin-bottom:12px;">我的积分</div>
+      <button class="right-btn right-btn-logout" id="logoutBtn">退出</button>
+    </div>
+
+  </div>
+
+  <!-- ========== 版权 ========== -->
+  <div class="prototype-footer">
+    Version : Beta 2 / 
+    Copyright © 2026 小鸽子聚集地 · All Rights Reserved
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ranking.js"></script>
+</body>
+</html>

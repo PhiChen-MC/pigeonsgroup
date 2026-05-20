@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小鸽子聚集地 - 管理中心</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body style="background:#fff;margin:0;">
+
+  <!-- ========== 标题栏 ========== -->
+  <div class="prototype-titlebar">
+    <div class="titlebar-left">
+      <div class="titlebar-logo">鸽</div>
+      <span style="font-size:15px;color:#fff;">小鸽子聚集地</span>
+    </div>
+    <div class="titlebar-nav">
+      <a href="#">菜单</a>
+      <a href="#">设置</a>
+      <a href="#">帮助</a>
+      <a href="#" class="manage-link">管理中心</a>
+    </div>
+  </div>
+
+  <!-- ========== 三栏主体 ========== -->
+  <div class="prototype-body">
+
+    <!-- 左侧导航 -->
+    <div class="prototype-left">
+      <a href="#" class="left-btn view-tab active" data-view="home">首页</a>
+      <a href="problemset.html" class="left-btn">题库</a>
+      <a href="ranking.html" class="left-btn">积分</a>
+      <a href="#" class="left-btn view-tab admin-only" data-view="admin" style="display:none;">管理中心</a>
+    </div>
+
+    <!-- 中间内容区 -->
+    <div class="prototype-center" style="display:block;overflow-y:auto;">
+
+      <!-- ====== 首页视图 ====== -->
+      <div class="view view-home">
+        <!-- 团队介绍 -->
+        <div class="content-card">
+          <h2>🏠 团队介绍</h2>
+          <p id="teamIntro">加载中...</p>
+        </div>
+        <!-- 公告 -->
+        <div class="content-card">
+          <div class="announcement-header" id="announcementToggle">
+            <h2>📢 今日公告</h2>
+            <span class="toggle-icon" id="toggleIcon">▼</span>
+          </div>
+          <div class="announcement-body" id="announcementBody">
+            <p id="announcementText">加载中...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== 管理后台视图 ====== -->
+      <div class="view view-admin" style="display:none;">
+        <div class="admin-container" style="max-width:100%;margin:0;padding:0;">
+
+          <!-- 1. 创建用户 -->
+          <div class="admin-section">
+            <h2>👤 创建用户</h2>
+            <div class="admin-form">
+              <div class="input-group">
+                <label>姓名</label>
+                <input type="text" id="newUserName" placeholder="输入姓名">
+              </div>
+              <div class="input-group">
+                <label>ID</label>
+                <input type="text" id="newUserId" placeholder="输入ID">
+              </div>
+              <div class="input-group">
+                <label>密码</label>
+                <input type="text" id="newUserPwd" placeholder="初始密码">
+              </div>
+              <button class="btn btn-primary" id="createUserBtn">创建</button>
+            </div>
+            <div class="message message-success" id="createMsg"></div>
+            <div class="message message-error" id="createErrorMsg"></div>
+          </div>
+
+          <!-- 2. 发布公告 -->
+          <div class="admin-section">
+            <h2>📢 发布公告</h2>
+            <p style="font-size:13px;color:#888;margin-bottom:10px;">当前公告：<span id="currentAnnouncement"></span></p>
+            <textarea class="admin-textarea" id="announcementInput" placeholder="输入新的公告内容..."></textarea>
+            <button class="btn btn-primary" id="saveAnnouncementBtn">💾 发布公告</button>
+            <div class="message message-success" id="announcementMsg"></div>
+          </div>
+
+          <!-- 3. 修改团队介绍 -->
+          <div class="admin-section">
+            <h2>🏠 修改团队介绍</h2>
+            <p style="font-size:13px;color:#888;margin-bottom:10px;">当前介绍：<span id="currentTeamIntro"></span></p>
+            <textarea class="admin-textarea" id="teamIntroInput" placeholder="输入新的团队介绍..."></textarea>
+            <button class="btn btn-primary" id="saveTeamIntroBtn">💾 保存介绍</button>
+            <div class="message message-success" id="teamIntroMsg"></div>
+          </div>
+
+          <!-- 4. 管理用户 -->
+          <div class="admin-section">
+            <h2>📋 管理用户</h2>
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>姓名</th>
+                  <th>ID</th>
+                  <th>密码</th>
+                  <th>积分</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="userTableBody">
+                <!-- 动态生成 -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 5. 管理积分 -->
+          <div class="admin-section">
+            <h2>⭐ 管理积分</h2>
+            <div class="admin-form">
+              <div class="input-group">
+                <label>用户ID</label>
+                <input type="text" id="scoreUserId" placeholder="输入用户ID">
+              </div>
+              <div class="input-group">
+                <label>新积分</label>
+                <input type="number" id="scoreValue" placeholder="输入积分">
+              </div>
+              <button class="btn btn-primary" id="updateScoreBtn">修改积分</button>
+            </div>
+            <div class="message message-success" id="scoreMsg"></div>
+            <div class="message message-error" id="scoreErrorMsg"></div>
+          </div>
+
+          <!-- 6. 修改管理员密码 -->
+          <div class="admin-section">
+            <h2>🔐 修改管理员密码</h2>
+            <div class="admin-form">
+              <div class="input-group">
+                <label>旧密码</label>
+                <input type="password" id="adminOldPwd" placeholder="当前密码">
+              </div>
+              <div class="input-group">
+                <label>新密码</label>
+                <input type="password" id="adminNewPwd" placeholder="新密码">
+              </div>
+              <button class="btn btn-primary" id="adminChangePwdBtn">修改密码</button>
+            </div>
+            <div class="message message-success" id="pwdMsg"></div>
+            <div class="message message-error" id="pwdErrorMsg"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 右侧用户信息 -->
+    <div class="prototype-right">
+      <div class="right-avatar" id="rightAvatar">🐦</div>
+      <div class="right-name" id="rightName">加载中</div>
+      <div class="right-role" id="rightRole">用户</div>
+      <div class="right-score" style="font-size:20px;font-weight:bold;margin-bottom:4px;" id="rightScore">0</div>
+      <div style="font-size:12px;opacity:0.8;margin-bottom:12px;">我的积分</div>
+      <button class="right-btn right-btn-pwd" id="changePwdBtn">🔐 修改密码</button>
+      <button class="right-btn right-btn-logout" id="logoutBtn">退出</button>
+    </div>
+
+  </div>
+
+  <!-- ========== 版权 ========== -->
+  <div class="prototype-footer">
+    Version : Beta 2 / 
+    Copyright © 2026 小鸽子聚集地 · All Rights Reserved
+  </div>
+
+  <!-- ========== 修改密码弹窗 ========== -->
+  <div class="modal-overlay" id="pwdModal">
+    <div class="modal-box">
+      <h3>🔐 修改密码</h3>
+      <div class="input-group">
+        <label>旧密码</label>
+        <input type="password" id="oldPwd" placeholder="请输入当前密码">
+      </div>
+      <div class="input-group">
+        <label>新密码</label>
+        <input type="password" id="newPwd" placeholder="请输入新密码">
+      </div>
+      <div class="input-group">
+        <label>确认新密码</label>
+        <input type="password" id="confirmPwd" placeholder="请再输入一次新密码">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="confirmChangePwd">确认修改</button>
+        <button class="btn btn-danger" id="cancelChangePwd">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

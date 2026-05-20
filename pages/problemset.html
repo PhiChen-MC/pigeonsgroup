@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小鸽子聚集地 - 题库</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body style="background:#fff;margin:0;">
+
+  <!-- ========== 标题栏 ========== -->
+  <div class="prototype-titlebar">
+    <div class="titlebar-left">
+      <div class="titlebar-logo">鸽</div>
+      <span style="font-size:15px;color:#fff;">小鸽子聚集地</span>
+    </div>
+    <div class="titlebar-nav">
+      <a href="#">菜单</a>
+      <a href="#">设置</a>
+      <a href="#">帮助</a>
+      <a href="#" class="manage-link">管理中心</a>
+    </div>
+  </div>
+
+  <!-- ========== 三栏主体 ========== -->
+  <div class="prototype-body">
+
+    <!-- 左侧导航 -->
+    <div class="prototype-left">
+      <a href="admin.html" class="left-btn">首页</a>
+      <a href="problemset.html" class="left-btn active">题库</a>
+      <a href="ranking.html" class="left-btn">积分</a>
+      <a href="admin.html#admin" class="left-btn admin-only" style="display:none;">管理中心</a>
+    </div>
+
+    <!-- 中间内容区 -->
+    <div class="prototype-center" style="display:block;overflow-y:auto;">
+
+      <div class="content-card" style="width:100%;">
+        <h2>📚 题库</h2>
+
+        <!-- 筛选栏 -->
+        <div class="problem-filterbar">
+          <input type="text" class="search-input" id="searchInput" placeholder="搜索题目名称或 ID...">
+          <select class="filter-select" id="difficultyFilter">
+            <option value="全部">全部难度</option>
+            <option value="入门">入门</option>
+            <option value="普及-">普及-</option>
+            <option value="普及/提高-">普及/提高-</option>
+            <option value="普及+/提高">普及+/提高</option>
+          </select>
+        </div>
+
+        <!-- 题目列表 -->
+        <table class="problem-table">
+          <thead>
+            <tr>
+              <th style="width:80px;">题号</th>
+              <th>题目</th>
+              <th style="width:100px;">难度</th>
+            </tr>
+          </thead>
+          <tbody id="problemTableBody">
+            <!-- 动态生成 -->
+          </tbody>
+        </table>
+
+        <!-- 分页控件 -->
+        <div class="pagination" id="pagination"></div>
+      </div>
+
+    </div>
+
+    <!-- 右侧用户信息 -->
+    <div class="prototype-right">
+      <div class="right-avatar" id="rightAvatar">🐦</div>
+      <div class="right-name" id="rightName">加载中</div>
+      <div class="right-role" id="rightRole">用户</div>
+      <div class="right-score" style="font-size:20px;font-weight:bold;margin-bottom:4px;" id="rightScore">0</div>
+      <div style="font-size:12px;opacity:0.8;margin-bottom:12px;">我的积分</div>
+      <button class="right-btn right-btn-logout" id="logoutBtn">退出</button>
+    </div>
+
+  </div>
+
+  <!-- ========== 版权 ========== -->
+  <div class="prototype-footer">
+    Version : Beta 2 / 
+    Copyright © 2026 小鸽子聚集地 · All Rights Reserved
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/problemset.js"></script>
+</body>
+</html>
