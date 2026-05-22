@@ -260,6 +260,26 @@ body.login-page {
   line-height: 1.8;
 }
 
+/* 内容卡片中的列表样式 */
+.content-card ul,
+.content-card ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 8px 0;
+}
+
+.content-card li {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.8;
+  padding: 4px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.content-card li:last-child {
+  border-bottom: none;
+}
+
 /* 可折叠公告 */
 .announcement-header {
   display: flex;

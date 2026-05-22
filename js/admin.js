@@ -82,8 +82,8 @@ document.querySelector('.manage-link').addEventListener('click', function(e) {
 });
 
 // ==================== 首页视图逻辑 ====================
-document.getElementById('teamIntro').textContent = getTeamIntro();
-document.getElementById('announcementText').textContent = getAnnouncement();
+document.getElementById('teamIntro').innerHTML = getTeamIntro();
+document.getElementById('announcementText').innerHTML = getAnnouncement();
 
 // 公告折叠
 var announcementToggle = document.getElementById('announcementToggle');
@@ -217,7 +217,7 @@ if (saveAnnouncementBtn) {
     setAnnouncement(text);
     document.getElementById('currentAnnouncement').textContent = text;
     document.getElementById('announcementInput').value = '';
-    document.getElementById('announcementText').textContent = text;
+    document.getElementById('announcementText').innerHTML = text;
     showMsg('announcementMsg', '✅ 公告发布成功！');
     setTimeout(function() { hideMsg('announcementMsg'); }, 3000);
   });
@@ -238,7 +238,7 @@ if (saveTeamIntroBtn) {
     setTeamIntro(text);
     document.getElementById('currentTeamIntro').textContent = text;
     document.getElementById('teamIntroInput').value = '';
-    document.getElementById('teamIntro').textContent = text;
+    document.getElementById('teamIntro').innerHTML = text;
     showMsg('teamIntroMsg', '✅ 团队介绍更新成功！');
     setTimeout(function() { hideMsg('teamIntroMsg'); }, 3000);
   });
