@@ -245,35 +245,55 @@ if (saveTeamIntroBtn) {
 }
 
 // ---------- 4. 用户列表 ----------
+function escapeHtml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function renderUserTable() {
   var users = getAllUsers();
   var tbody = document.getElementById('userTableBody');
   if (!tbody) return;
   tbody.innerHTML = '';
 
-  users.forEach(function(user) {
-    var tr = document.createElement('tr');
-    tr.innerHTML =
-      '<td>' + user.name + '</td>' +
-      '<td>' + user.id + '</td>' +
-      '<td>' + user.password + '</td>' +
-      '<td>' + user.score + '</td>' +
-      '<td>' +
-        '<button class="btn btn-danger btn-small" onclick="handleDeleteUser(\'' + user.id + '\')">删除</button>' +
-      '</td>';
-    tbody.appendChild(tr);
-  });
-
   if (users.length === 0) {
     tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#888;">暂无用户</td></tr>';
+    return;
   }
-}
 
-function handleDeleteUser(id) {
-  if (confirm('确定要删除ID为 "' + id + '" 的用户吗？')) {
-    deleteUser(id);
-    renderUserTable();
-  }
+  users.forEach(function(user) {
+    var tr = document.createElement('tr');
+
+    var tdName = document.createElement('td');
+    tdName.textContent = user.name;
+    tr.appendChild(tdName);
+
+    var tdId = document.createElement('td');
+    tdId.textContent = user.id;
+    tr.appendChild(tdId);
+
+    var tdPwd = document.createElement('td');
+    tdPwd.textContent = user.password;
+    tr.appendChild(tdPwd);
+
+    var tdScore = document.createElement('td');
+    tdScore.textContent = user.score;
+    tr.appendChild(tdScore);
+
+    var tdAction = document.createElement('td');
+    var delBtn = document.createElement('button');
+    delBtn.className = 'btn btn-danger btn-small';
+    delBtn.textContent = '删除';
+    delBtn.addEventListener('click', function() {
+      if (confirm('确定要删除ID为 "' + user.id + '" 的用户吗？')) {
+        deleteUser(user.id);
+        renderUserTable();
+      }
+    });
+    tdAction.appendChild(delBtn);
+    tr.appendChild(tdAction);
+
+    tbody.appendChild(tr);
+  });
 }
 
 renderUserTable();
