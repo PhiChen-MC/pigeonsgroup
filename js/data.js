@@ -20,13 +20,7 @@ function initData() {
 
   // 初始化用户列表（空数组）
   if (!localStorage.getItem('pigeon_users')) {
-    // 默认创建一个示例用户
-    const defaultUsers = [
-      { id: '001', name: '小明', password: '123456', score: 100, avatar: '🐦' },
-      { id: '002', name: '小红', password: '123456', score: 80, avatar: '🐣' },
-      { id: 'admin123', name: 'admin[0]ppx&rrat', password: 'kulipamao001', score: 0 }
-    ];
-    localStorage.setItem('pigeon_users', JSON.stringify(defaultUsers));
+    localStorage.setItem('pigeon_users', JSON.stringify([]));
   }
 
   // 初始化公告

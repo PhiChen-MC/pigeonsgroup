@@ -30,19 +30,23 @@ loginBtn.addEventListener('click', function() {
 
   errorMsg.style.display = 'none';
 
+  // 先尝试管理员登录
+  const admin = JSON.parse(localStorage.getItem('pigeon_admin'));
+  if (admin && id === admin.username && password === admin.password) {
+    setLoginSession('admin', { username: admin.username });
+    alert('✅ 管理员登录成功！');
+    window.location.href = 'index.html';
+    return;
+  }
+
+  // 再尝试普通用户登录
   const user = checkUserLogin(id, password);
   if (!user) {
     alert('❌ 登录失败！用户名或密码错误，请重新输入。');
     return;
   }
 
-  // admin123 用户登录时给予管理员权限
-  if (id === 'admin123') {
-    setLoginSession('admin', { username: 'admin123' });
-  } else {
-    setLoginSession('user', user);
-  }
-
+  setLoginSession('user', user);
   alert('✅ 登录成功！欢迎回来，' + user.name + '！');
   window.location.href = 'index.html';
 });
