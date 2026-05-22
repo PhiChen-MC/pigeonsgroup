@@ -204,7 +204,7 @@ if (createUserBtn) {
 
 // ---------- 2. 发布公告 ----------
 var currentAnnouncement = document.getElementById('currentAnnouncement');
-if (currentAnnouncement) currentAnnouncement.textContent = getAnnouncement();
+if (currentAnnouncement) currentAnnouncement.innerHTML = getAnnouncement();
 
 var saveAnnouncementBtn = document.getElementById('saveAnnouncementBtn');
 if (saveAnnouncementBtn) {
@@ -215,7 +215,7 @@ if (saveAnnouncementBtn) {
       return;
     }
     setAnnouncement(text);
-    document.getElementById('currentAnnouncement').textContent = text;
+    document.getElementById('currentAnnouncement').innerHTML = text;
     document.getElementById('announcementInput').value = '';
     document.getElementById('announcementText').innerHTML = text;
     showMsg('announcementMsg', '✅ 公告发布成功！');
@@ -225,7 +225,7 @@ if (saveAnnouncementBtn) {
 
 // ---------- 3. 修改团队介绍 ----------
 var currentTeamIntro = document.getElementById('currentTeamIntro');
-if (currentTeamIntro) currentTeamIntro.textContent = getTeamIntro();
+if (currentTeamIntro) currentTeamIntro.innerHTML = getTeamIntro();
 
 var saveTeamIntroBtn = document.getElementById('saveTeamIntroBtn');
 if (saveTeamIntroBtn) {
@@ -236,7 +236,7 @@ if (saveTeamIntroBtn) {
       return;
     }
     setTeamIntro(text);
-    document.getElementById('currentTeamIntro').textContent = text;
+    document.getElementById('currentTeamIntro').innerHTML = text;
     document.getElementById('teamIntroInput').value = '';
     document.getElementById('teamIntro').innerHTML = text;
     showMsg('teamIntroMsg', '✅ 团队介绍更新成功！');
