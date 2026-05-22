@@ -32,8 +32,8 @@ if (session.role === 'admin') {
 }
 
 // ---------- 填充页面信息 ----------
-document.getElementById('teamIntro').textContent = getTeamIntro();
-document.getElementById('announcementText').textContent = getAnnouncement();
+document.getElementById('teamIntro').innerHTML = getTeamIntro();
+document.getElementById('announcementText').innerHTML = getAnnouncement();
 document.getElementById('userName').textContent = currentUser.name;
 document.getElementById('userIdDisplay').textContent = 'ID: ' + currentUser.id;
 document.getElementById('userScore').textContent = currentUser.score;
